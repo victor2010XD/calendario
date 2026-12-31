@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Lesly ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+
+            background:
+                linear-gradient(rgba(3, 15, 35, 0.35),
+                rgba(3, 15, 35, 0.55)),
+                url("./fondo.jpg.jpg");
+
+            background-size: cover;
+            background-position: center 20%;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .pantalla {
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* INICIO DE SESIÓN */
+
+        #login {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin: 10px;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: #e8a6c8;
+            color: #32152c;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.25s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #ffc5e2;
+        }
+
+        button:disabled {
+            background: #6c636b;
+            color: #cbbec8;
+            cursor: not-allowed;
+        }
+
+        /* CALENDARIO */
+
+        #calendarioPantalla {
+            display: none;
+        }
+
+        #calendario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .puerta {
+            min-height: 130px;
+            background: rgba(20, 55, 45, 0.85);
+            border: 3px solid #e05a6d;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(224, 90, 109, 0.25);
+        }
+
+        .puerta:hover {
+            transform: scale(1.07);
+            background: rgba(165, 45, 65, 0.9);
+            border-color: #6bd490;
+        }
+
+        /* PANTALLA DE CADA DÍA */
+
+        #contenidoDia {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 20px;
+            animation: aparecer 0.6s ease;
+        }
+
+        .contenido {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 35px 25px;
+            background: rgba(5, 15, 35, 0.78);
+            border: 1px solid rgba(255, 200, 230, 0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .titulo-dia {
+            font-size: 32px;
+            color: #ffc5e2;
+        }
+
+        .texto-dia {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .carta {
+            text-align: left;
+            max-width: 680px;
+            margin: 20px auto 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* DÍA 22: 1000 RAZONES */
+
+        .controles-razones {
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid #e8a6c8;
+            background: rgba(15, 30, 55, 0.95);
+            color: white;
+            font-size: 15px;
+            margin: 8px;
+        }
+
+        .tarjeta-razon {
+            max-width: 680px;
+            margin: 20px auto;
+            padding: 28px 22px;
+            background: rgba(232, 166, 200, 0.14);
+            border: 1px solid rgba(255, 197, 226, 0.55);
+            border-radius: 16px;
+        }
+
+        .contador-razon {
+            font-size: 14px;
+            color: #ffc5e2;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .categoria-razon {
+            font-size: 15px;
+            color: #9be8b5;
+            margin-bottom: 14px;
+        }
+
+        .texto-razon {
+            font-size: 22px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .lista-completa {
+            display: none;
+            text-align: left;
+            max-width: 720px;
+            margin: 25px auto 0 auto;
+            max-height: 420px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(8, 20, 42, 0.85);
+            border: 1px solid rgba(255, 200, 230, 0.35);
+            border-radius: 14px;
+        }
+
+        .lista-completa h3 {
+            color: #ffc5e2;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 197, 226, 0.25);
+            padding-bottom: 4px;
+        }
+
+        .lista-completa p {
+            margin: 6px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* DÍA 23: RULETA */
+
+        .ruleta-contenedor {
+            position: relative;
+            width: 310px;
+            height: 310px;
+            margin: 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ruleta-puntero {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 30px solid #ffea79;
+            z-index: 10;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
+        }
+
+        #canvasRuleta {
+            border-radius: 50%;
+            border: 5px solid #ffc5e2;
+            box-shadow: 0 0 22px rgba(255, 197, 226, 0.45);
+            transition: transform 4.5s cubic-bezier(0.17, 0.89, 0.24, 1);
+        }
+
+        .resultado-ruleta {
+            margin-top: 20px;
+            padding: 18px 22px;
+            border-radius: 15px;
+            background: rgba(232, 166, 200, 0.18);
+            border: 1px solid #ffc5e2;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffc5e2;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+         /* DÍA 24: MUSEO DE NOSOTROS */
+
+.museo-intro {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: #f5eaf0;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.museo-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 760px;
+    margin: 28px auto 34px;
+}
+
+.museo-foto {
+    padding: 12px 12px 18px;
+    background: #f7edf1;
+    border-radius: 5px;
+    color: #49333f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.museo-foto:nth-child(even) {
+    transform: rotate(1.2deg);
+}
+
+.museo-foto:hover {
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.museo-foto img,
+.foto-placeholder {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #d9c7d0;
+}
+
+.foto-placeholder {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    color: #654b5a;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.museo-foto h3 {
+    margin: 15px 4px 6px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.museo-foto p {
+    margin: 0 4px;
+    color: #705b67;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.museo-final {
+    margin: 38px auto 8px;
+    padding-top: 25px;
+    max-width: 600px;
+    border-top: 1px solid rgba(255, 197, 226, 0.35);
+}
+
+.museo-final h2 {
+    margin-bottom: 8px;
+    color: #ffc5e2;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.museo-final p {
+    margin-top: 0;
+    color: #f5eaf0;
+    font-size: 16px;
+}
+
+.visor-museo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.visor-museo.abierto {
+    display: flex;
+}
+
+.visor-museo img {
+    display: block;
+    max-width: min(900px, 90vw);
+    max-height: 78vh;
+    object-fit: contain;
+    border: 8px solid #f7edf1;
+    border-radius: 4px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cerrar-visor {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    padding: 10px 16px;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .museo-galeria {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+    }
+
+    .museo-foto img,
+    .foto-placeholder {
+        height: 250px;
+    }
+
+    .museo-final h2 {
+        font-size: 26px;
+    }
+}
+
+        /* CRONÓMETRO */
+
+        .titulo-tiempo {
+            color: #ffc5e2;
+            font-size: 28px;
+        }
+
+        .cronometro {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .unidad {
+            background: rgba(232, 166, 200, 0.2);
+            border: 1px solid #e8a6c8;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 110px;
+        }
+
+        .numero {
+            display: block;
+            font-size: 35px;
+            font-weight: bold;
+            color: #ffc5e2;
+        }
+
+        .etiqueta {
+            font-size: 14px;
+        }
+
+        .mensaje-tiempo {
+            font-size: 18px;
+            margin-top: 25px;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DÍA 25: TRES REGALOS */
+
+.regalos-contenedor {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+.regalo-caja {
+    width: 190px;
+    padding: 25px 15px;
+    background: rgba(232, 166, 200, 0.15);
+    border: 2px solid #ffc5e2;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.regalo-caja:hover {
+    transform: translateY(-6px);
+}
+
+.regalo-icono {
+    font-size: 65px;
+    margin: 15px;
+    cursor: pointer;
+    display: block;
+    transition: 0.2s;
+}
+
+.regalo-icono:active {
+    transform: scale(0.85);
+}
+
+.regalo-contador {
+    color: #ffc5e2;
+    font-weight: bold;
+}
+
+.regalo-recompensa {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 197, 226, 0.15);
+    border-radius: 12px;
+    animation: aparecer 0.6s ease;
+}
+
+.regalo-recompensa img,
+.regalo-recompensa video {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.boleto-cita {
+    padding: 20px;
+    background: #fff0f6;
+    color: #542d43;
+    border: 3px dashed #d879a8;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+        
+    </style>
+    <style>
+
+/* NUEVOS DÍAS 26 AL 30 */
+
+.nuevo-contenedor {
+    max-width: 700px;
+    margin: 25px auto;
+}
+
+.nuevo-tarjeta {
+    background: rgba(232, 166, 200, 0.13);
+    border: 1px solid rgba(255, 197, 226, 0.5);
+    border-radius: 15px;
+    padding: 22px;
+    margin: 18px auto;
+}
+
+.nuevo-tarjeta h3 {
+    color: #ffc5e2;
+}
+
+.reto-item {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    padding: 13px;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+}
+
+.reto-item input {
+    transform: scale(1.3);
+}
+
+.reto-item.completado {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.nuevo-boton {
+    margin-top: 15px;
+}
+
+.nuevo-resultado {
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(232,166,200,0.15);
+    border-radius: 13px;
+    border: 1px solid #ffc5e2;
+    line-height: 1.7;
+}
+
+.opciones-cita {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 25px auto;
+}
+
+.opcion-cita {
+    padding: 22px 15px;
+    background: rgba(232,166,200,0.12);
+    border: 1px solid #ffc5e2;
+    border-radius: 14px;
+}
+
+.opcion-cita p {
+    line-height: 1.6;
+}
+
+.pregunta-texto {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.mensaje-sobre {
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 550px;
+    background: rgba(232,166,200,0.13);
+    border: 1px solid rgba(255,197,226,0.5);
+    border-radius: 13px;
+    text-align: left;
+}
+
+.mensaje-sobre button {
+    display: block;
+    margin: 15px auto 0;
+}
+
+.final-calendario {
+    padding: 30px 15px;
+    line-height: 1.9;
+}
+
+.final-calendario h2 {
+    color: #ffc5e2;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+@media (max-width: 600px) {
+    .nuevo-tarjeta {
+        padding: 16px;
+    }
+
+    .pregunta-texto {
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section id="login" class="pantalla">
+        <h1>🍰 bienvenida mi cumpleañera 🍰</h1>
+        <p>ingresa tu contraseña para tu dia especial mi niña :3.</p>
+
+        <input type="password" id="contrasena" placeholder="Contraseña">
+
+        <button onclick="entrar()">Entrar al calendario</button>
+
+        <p id="error"></p>
+    </section>
+
+
+    <!-- CALENDARIO -->
+
+    <section id="calendarioPantalla" class="pantalla">
+
+        <h1>🍰 Calendario de Lesly (mi niña) 🍰</h1>
+        <p>Una sorpresa para ti mi niña.</p>
+
+        <div id="calendario"></div>
+
+    </section>
+
+
+    <!-- CONTENIDO DE CADA DÍA -->
+
+    <section id="contenidoDia">
+
+        <button onclick="volverCalendario()">← Volver al calendario</button>
+
+        <div class="contenido" id="contenido"></div>
+
+    </section>
+
+
+    <script>
+
+        /* INICIO DE SESIÓN */
+
+        function entrar() {
+
+            let contrasena = document.getElementById("contrasena").value;
+
+            if (contrasena === "8/4/2024") {
+
+                document.getElementById("login").style.display = "none";
+                document.getElementById("calendarioPantalla").style.display = "block";
+
+            } else {
+
+                document.getElementById("error").textContent = "Contraseña incorrecta ❤️";
+
+            }
+
+        }
+
+
+        /* CREAR PUERTAS */
+
+        let calendario = document.getElementById("calendario");
+
+        for (let dia = 20; dia <= 30; dia++) {
+
+            let puerta = document.createElement("div");
+
+            puerta.classList.add("puerta");
+            puerta.textContent = dia;
+
+            puerta.onclick = function() {
+                abrirPuerta(dia);
+            };
+
+            calendario.appendChild(puerta);
+
+        }
+
+
+        /* 1000 RAZONES PARA EL DÍA 22 */
+
+        const seccionesRazones = [
+            {
+                categoria: "Tu forma de ser",
+                items: [
+                    "Porque sos una persona increíble.",
+                    "Porque tenés una personalidad única.",
+                    "Porque sos especial.",
+                    "Porque sos auténtica.",
+                    "Porque sos diferente a los demás.",
+                    "Porque tenés un corazón hermoso.",
+                    "Porque sos una persona maravillosa.",
+                    "Porque tu forma de ser me encanta.",
+                    "Porque sos dulce.",
+                    "Porque sos cariñosa.",
+                    "Porque sos amable.",
+                    "Porque sos comprensiva.",
+                    "Porque sos paciente.",
+                    "Porque sos divertida.",
+                    "Porque sos espontánea.",
+                    "Porque sos inteligente.",
+                    "Porque sos creativa.",
+                    "Porque sos curiosa.",
+                    "Porque sos tierna.",
+                    "Porque sos sincera.",
+                    "Porque sos humilde.",
+                    "Porque sos fuerte.",
+                    "Porque sos valiente.",
+                    "Porque sos soñadora.",
+                    "Porque sos encantadora.",
+                    "Porque sos detallista.",
+                    "Porque sos alegre.",
+                    "Porque sos maravillosa incluso sin intentarlo.",
+                    "Porque tenés una esencia preciosa.",
+                    "Porque no necesitás fingir para ser especial.",
+                    "Porque tenés una manera única de ver el mundo.",
+                    "Porque siempre tenés algo interesante que contar.",
+                    "Porque tenés una personalidad que admiro.",
+                    "Porque sos una persona que vale muchísimo.",
+                    "Porque sos capaz de alegrar un día normal.",
+                    "Porque tenés una forma bonita de expresarte.",
+                    "Porque sos increíblemente especial.",
+                    "Porque tenés una energía preciosa.",
+                    "Porque sos vos misma.",
+                    "Porque no hay nadie exactamente como vos.",
+                    "Porque tenés una manera única de pensar.",
+                    "Porque me encanta tu espontaneidad.",
+                    "Porque sos una persona auténtica.",
+                    "Porque tenés un lado divertido.",
+                    "Porque tenés un lado sensible.",
+                    "Porque tenés un lado soñador.",
+                    "Porque tenés un lado adorable.",
+                    "Porque sos una combinación de muchas cosas bonitas.",
+                    "Porque siempre hay algo nuevo que descubrir de vos.",
+                    "Porque simplemente sos vos."
+                ]
+            },
+            {
+                categoria: "Tu sonrisa y tus expresiones",
+                items: [
+                    "Porque amo tu sonrisa.",
+                    "Porque tu sonrisa ilumina mis días.",
+                    "Porque me encanta verte sonreír.",
+                    "Porque tu risa es preciosa.",
+                    "Porque amo cuando te reís de verdad.",
+                    "Porque me gusta cuando sonreís sin darte cuenta.",
+                    "Porque tu felicidad me hace feliz.",
+                    "Porque me encanta tu carita cuando estás emocionada.",
+                    "Porque amo tus expresiones.",
+                    "Porque me encanta cuando te sorprendés.",
+                    "Porque tu sonrisa tiene algo especial.",
+                    "Porque me gusta cuando te reís por tonterías.",
+                    "Porque amo cuando intentás no reírte.",
+                    "Porque me encanta tu sonrisa espontánea.",
+                    "Porque tu risa hace más bonitos mis días.",
+                    "Porque me encanta cuando estás de buen humor.",
+                    "Porque amo tus gestos.",
+                    "Porque me encanta cuando te emocionás.",
+                    "Porque tu felicidad es contagiosa.",
+                    "Porque me encanta cuando sonreís al verme.",
+                    "Porque amo tu manera de reírte.",
+                    "Porque me gustan tus pequeñas expresiones.",
+                    "Porque tu sonrisa es uno de mis detalles favoritos.",
+                    "Porque me encanta cuando te ponés feliz por algo pequeño.",
+                    "Porque me gusta verte disfrutar.",
+                    "Porque amo cuando te reís de mis bromas.",
+                    "Porque me encanta cuando hacés caras graciosas.",
+                    "Porque tus expresiones nunca dejan de sorprenderme.",
+                    "Porque me gusta cuando sonreís tímidamente.",
+                    "Porque tu risa es inolvidable.",
+                    "Porque me encanta tu sonrisa de felicidad.",
+                    "Porque amo cuando estás emocionada.",
+                    "Porque me gusta cuando te brillan los ojos de emoción.",
+                    "Porque me encanta verte contenta.",
+                    "Porque hacés que sonreír sea más fácil.",
+                    "Porque me gusta tu sonrisa incluso en fotos.",
+                    "Porque amo cuando te reís sin parar.",
+                    "Porque me encanta cuando algo te hace mucha ilusión.",
+                    "Porque tus gestos son únicos.",
+                    "Porque me gusta cuando te ponés feliz por mí.",
+                    "Porque amo tu expresión cuando algo te sorprende.",
+                    "Porque me encanta tu risa inesperada.",
+                    "Porque tu sonrisa siempre merece una razón.",
+                    "Porque me gusta cuando estás orgullosa de vos misma.",
+                    "Porque amo verte disfrutar de tus cosas favoritas.",
+                    "Porque tu alegría es preciosa.",
+                    "Porque me encanta cuando te emocionás contando algo.",
+                    "Porque me gusta verte reír.",
+                    "Porque tu sonrisa hace especiales los momentos sencillos.",
+                    "Porque podría pasar horas admirando tu felicidad."
+                ]
+            },
+            {
+                categoria: "Las pequeñas cosas que hacés",
+                items: [
+                    "Porque me gusta cómo escribís.",
+                    "Porque amo tus mensajes.",
+                    "Porque me encantan tus buenos días.",
+                    "Porque me gustan tus buenas noches.",
+                    "Porque amo cuando me contás cómo estuvo tu día.",
+                    "Porque me gusta cuando compartís tus pensamientos.",
+                    "Porque me encantan tus ocurrencias.",
+                    "Porque amo tus bromas.",
+                    "Porque me gustan tus audios.",
+                    "Porque me encanta escuchar tu voz.",
+                    "Porque me gusta cuando me mandás canciones.",
+                    "Porque amo cuando compartís tus gustos.",
+                    "Porque me encantan tus recomendaciones.",
+                    "Porque me gusta cuando me contás algo que aprendiste.",
+                    "Porque amo tus pequeñas historias.",
+                    "Porque me gusta cuando me preguntás cómo estoy.",
+                    "Porque me encantan tus sorpresas.",
+                    "Porque amo tus detalles inesperados.",
+                    "Porque me gusta cuando te acordás de algo que dije.",
+                    "Porque me encanta cuando compartís algo que te hizo pensar en mí.",
+                    "Porque me gusta cómo saludás.",
+                    "Porque amo cuando me deseás suerte.",
+                    "Porque me encanta cuando me felicitás.",
+                    "Porque me gusta cuando me animás.",
+                    "Porque amo cuando me contás tus sueños.",
+                    "Porque me encanta cuando compartís tus logros.",
+                    "Porque me gusta cuando me hablás de tus pasatiempos.",
+                    "Porque amo tus mensajes espontáneos.",
+                    "Porque me encanta cuando me mandás fotos de algo bonito.",
+                    "Porque me gusta cuando compartís tus momentos favoritos.",
+                    "Porque amo tus pequeños gestos de cariño.",
+                    "Porque me gusta cuando me dedicás tiempo.",
+                    "Porque me encanta cuando me escuchás.",
+                    "Porque amo cuando me prestás atención.",
+                    "Porque me gusta cómo expresás tus sentimientos.",
+                    "Porque me encantan tus ocurrencias inesperadas.",
+                    "Porque me gusta cuando me contás chismes.",
+                    "Porque amo cuando compartís tus ideas.",
+                    "Porque me encanta cuando me hacés preguntas.",
+                    "Porque me gusta cuando me incluís en tus planes.",
+                    "Porque amo cuando me hablás de tu día.",
+                    "Porque me encanta cuando me contás algo emocionante.",
+                    "Porque me gusta cuando me mandás memes.",
+                    "Porque amo nuestro humor compartido.",
+                    "Porque me encantan tus pequeñas costumbres.",
+                    "Porque me gusta cómo pronunciás ciertas palabras.",
+                    "Porque amo tus maneras de decir las cosas.",
+                    "Porque me encanta cuando sos espontánea.",
+                    "Porque me gusta cada detalle que te hace ser vos.",
+                    "Porque hasta tus pequeñas costumbres me parecen especiales."
+                ]
+            },
+            {
+                categoria: "Lo que me hacés sentir",
+                items: [
+                    "Porque me hacés feliz.",
+                    "Porque me hacés sentir querido.",
+                    "Porque me transmitís tranquilidad.",
+                    "Porque me hacés sentir acompañado.",
+                    "Porque me alegrás los días.",
+                    "Porque me hacés sentir afortunado.",
+                    "Porque me inspirás a ser mejor.",
+                    "Porque me das motivos para sonreír.",
+                    "Porque hacés que los días sean más bonitos.",
+                    "Porque me hacés sentir especial.",
+                    "Porque me transmitís confianza.",
+                    "Porque me hacés sentir escuchado.",
+                    "Porque me das mucha alegría.",
+                    "Porque me hacés sentir importante.",
+                    "Porque me das ilusión.",
+                    "Porque me hacés apreciar los pequeños momentos.",
+                    "Porque me transmitís paz.",
+                    "Porque me hacés sentir acompañado incluso a distancia.",
+                    "Porque me alegrás con un simple mensaje.",
+                    "Porque me hacés sentir comprendido.",
+                    "Porque me motivás.",
+                    "Porque me hacés creer en cosas bonitas.",
+                    "Porque me das recuerdos preciosos.",
+                    "Porque me hacés sentir orgulloso de nosotros.",
+                    "Porque me das felicidad sin darte cuenta.",
+                    "Porque me hacés olvidar un mal día.",
+                    "Porque me transmitís cariño.",
+                    "Porque me hacés sentir valorado.",
+                    "Porque me das razones para tener ilusión.",
+                    "Porque me encanta lo que siento cuando hablamos.",
+                    "Porque hacés que te extrañe de una manera bonita.",
+                    "Porque me hacés sentir en confianza.",
+                    "Porque me das momentos que quiero repetir.",
+                    "Porque me hacés sentir afortunado de conocerte.",
+                    "Porque me ayudás a ver las cosas de otra manera.",
+                    "Porque me das ganas de compartir mis días.",
+                    "Porque me hacés sentir que importo.",
+                    "Porque me regalás momentos felices.",
+                    "Porque me hacés disfrutar de las conversaciones.",
+                    "Porque me das tranquilidad con tu presencia.",
+                    "Porque me hacés sentir querido tal como soy.",
+                    "Porque me das motivos para agradecer.",
+                    "Porque me hacés sentir que los pequeños detalles importan.",
+                    "Porque me das una felicidad difícil de explicar.",
+                    "Porque me hacés sonreír mirando el teléfono.",
+                    "Porque me emocionan tus mensajes.",
+                    "Porque me encanta saber de vos.",
+                    "Porque hacés que espere con ilusión nuestras conversaciones.",
+                    "Porque me hacés sentir muchas cosas bonitas.",
+                    "Porque mi vida tiene momentos más felices desde que te conozco."
+                ]
+            },
+            {
+                categoria: "Tu belleza",
+                items: [
+                    "Porque me parecés preciosa.",
+                    "Porque me encanta tu mirada.",
+                    "Porque tus ojos son hermosos.",
+                    "Porque me gusta tu cabello.",
+                    "Porque amo tu sonrisa.",
+                    "Porque me encanta tu rostro.",
+                    "Porque tenés una belleza especial.",
+                    "Porque me encanta cómo te ves cuando estás feliz.",
+                    "Porque sos preciosa incluso cuando no lo notás.",
+                    "Porque tu mirada tiene algo especial.",
+                    "Porque me gusta cómo te queda tu ropa favorita.",
+                    "Porque me encanta tu estilo.",
+                    "Porque tenés una belleza única.",
+                    "Porque me gusta cómo combinás tu ropa.",
+                    "Porque amo tus fotos.",
+                    "Porque me encanta verte arreglada.",
+                    "Porque también me parecés preciosa en tus días más sencillos.",
+                    "Porque me gusta tu forma de peinarte.",
+                    "Porque tu sonrisa es mi detalle favorito.",
+                    "Porque me encanta cómo se ven tus ojos cuando sonreís.",
+                    "Porque tenés una mirada preciosa.",
+                    "Porque me gusta tu expresión cuando estás concentrada.",
+                    "Porque me encanta tu estilo personal.",
+                    "Porque sos bonita de una manera que no puedo explicar.",
+                    "Porque me encanta cómo te ves siendo vos misma.",
+                    "Porque cada foto tuya tiene algo especial.",
+                    "Porque me gusta tu naturalidad.",
+                    "Porque tenés una belleza que admiro.",
+                    "Porque me encanta tu forma de vestir.",
+                    "Porque tu mirada puede alegrarme el día.",
+                    "Porque me gusta cómo te ves cuando estás emocionada.",
+                    "Porque me encantan tus fotografías espontáneas.",
+                    "Porque sos hermosa sin necesidad de intentarlo.",
+                    "Porque me encanta tu expresión de felicidad.",
+                    "Porque tenés una sonrisa inolvidable.",
+                    "Porque me gusta cómo te queda tu peinado favorito.",
+                    "Porque me encanta tu estilo al expresarte.",
+                    "Porque me parece bonita cada versión de vos.",
+                    "Porque tu belleza no depende de una fotografía.",
+                    "Porque sos preciosa por dentro y por fuera.",
+                    "Porque me encanta tu manera de mirar.",
+                    "Porque me gusta cuando me mandás selfies.",
+                    "Porque tus fotos siempre me alegran.",
+                    "Porque me encanta tu carita de sueño.",
+                    "Porque me parece adorable tu expresión de sorpresa.",
+                    "Porque tu sonrisa combina con todo.",
+                    "Porque tenés detalles que te hacen inconfundible.",
+                    "Porque me encanta verte disfrutar de tu día.",
+                    "Porque no necesito compararte con nadie.",
+                    "Porque para mí sos única."
+                ]
+            },
+            {
+                categoria: "Nuestros momentos",
+                items: [
+                    "Porque amo nuestras conversaciones.",
+                    "Porque me encantan nuestros recuerdos.",
+                    "Porque disfruto pasar tiempo con vos.",
+                    "Porque amo nuestras bromas internas.",
+                    "Porque tenemos momentos inolvidables.",
+                    "Porque me gustan nuestras ocurrencias.",
+                    "Porque disfruto nuestras llamadas.",
+                    "Porque me encanta cuando hablamos durante horas.",
+                    "Porque amo nuestros momentos de tranquilidad.",
+                    "Porque hasta los momentos sencillos son especiales.",
+                    "Porque me gustan nuestras conversaciones sin sentido.",
+                    "Porque amo cuando compartimos música.",
+                    "Porque disfruto descubrir cosas nuevas con vos.",
+                    "Porque tenemos recuerdos que siempre quiero conservar.",
+                    "Porque me encantan nuestras pequeñas aventuras.",
+                    "Porque me gusta recordar cómo empezamos a hablar.",
+                    "Porque amo nuestras conversaciones nocturnas.",
+                    "Porque me encantan nuestras bromas.",
+                    "Porque me gusta cuando hacemos planes.",
+                    "Porque disfruto cada oportunidad de hablar con vos.",
+                    "Porque nuestros momentos tienen algo especial.",
+                    "Porque amo cuando nos contamos historias.",
+                    "Porque me gusta compartir mis gustos con vos.",
+                    "Porque disfruto conocer tus gustos.",
+                    "Porque me encanta cuando encontramos algo en común.",
+                    "Porque amo cuando nos reímos de lo mismo.",
+                    "Porque me gustan nuestros recuerdos más simples.",
+                    "Porque cada conversación puede convertirse en un recuerdo.",
+                    "Porque disfruto nuestras diferencias.",
+                    "Porque me encanta cuando hacemos algo juntos.",
+                    "Porque me gustan nuestras pequeñas tradiciones.",
+                    "Porque amo cuando recordamos cosas del pasado.",
+                    "Porque me encanta cuando una canción nos recuerda algo.",
+                    "Porque nuestros momentos tienen valor para mí.",
+                    "Porque me gusta cuando compartimos nuestros días.",
+                    "Porque disfruto cada minuto de nuestras llamadas.",
+                    "Porque me encanta cuando perdemos la noción del tiempo hablando.",
+                    "Porque amo nuestras conversaciones inesperadas.",
+                    "Porque me gustan nuestras coincidencias.",
+                    "Porque me encanta descubrir cosas sobre vos.",
+                    "Porque cada recuerdo contigo tiene un lugar especial.",
+                    "Porque me gusta cuando hacemos recuerdos nuevos.",
+                    "Porque nuestras risas son inolvidables.",
+                    "Porque amo cuando hablamos de cualquier cosa.",
+                    "Porque me encantan nuestros momentos espontáneos.",
+                    "Porque disfruto nuestra compañía.",
+                    "Porque me gusta cuando compartimos silencios cómodos.",
+                    "Porque amo las pequeñas cosas que vivimos.",
+                    "Porque cada momento contigo puede ser especial.",
+                    "Porque quiero seguir creando recuerdos bonitos con vos."
+                ]
+            },
+            {
+                categoria: "Tu manera de querer",
+                items: [
+                    "Porque sabés demostrar cariño.",
+                    "Porque sos detallista con las personas que querés.",
+                    "Porque me encanta tu manera de expresar amor.",
+                    "Porque sabés escuchar.",
+                    "Porque te preocupás por los demás.",
+                    "Porque tenés un corazón generoso.",
+                    "Porque sabés valorar los pequeños detalles.",
+                    "Porque tu cariño se siente.",
+                    "Porque sos atenta.",
+                    "Porque sabés dar palabras bonitas.",
+                    "Porque me gusta cómo cuidás tus amistades.",
+                    "Porque te importa cómo se sienten los demás.",
+                    "Porque sabés agradecer.",
+                    "Porque sos considerada.",
+                    "Porque tenés una manera bonita de demostrar afecto.",
+                    "Porque valorás el tiempo compartido.",
+                    "Porque sabés pedir perdón.",
+                    "Porque reconocés cuando te equivocás.",
+                    "Porque sabés apreciar los detalles.",
+                    "Porque tenés gestos que dicen mucho.",
+                    "Porque me gusta cuando me preguntás si estoy bien.",
+                    "Porque sabés hacer sentir importantes a los demás.",
+                    "Porque sos buena escuchando historias.",
+                    "Porque me gusta tu forma de apoyar.",
+                    "Porque tenés mucha sensibilidad.",
+                    "Porque sos capaz de alegrar a otras personas.",
+                    "Porque sabés dar ánimo.",
+                    "Porque tu cariño es sincero.",
+                    "Porque sos agradecida.",
+                    "Porque me encanta tu lado protector.",
+                    "Porque te preocupás por quienes querés.",
+                    "Porque sabés demostrar interés.",
+                    "Porque tus palabras pueden ser muy reconfortantes.",
+                    "Porque sabés valorar a las personas.",
+                    "Porque me gusta tu forma de acompañar.",
+                    "Porque tenés detalles que nacen del corazón.",
+                    "Porque sos una persona considerada.",
+                    "Porque sabés reconocer los esfuerzos.",
+                    "Porque me encanta cuando celebrás los logros de otros.",
+                    "Porque sos capaz de dar mucho cariño.",
+                    "Porque tenés una manera especial de hacer sentir bien.",
+                    "Porque sabés cuándo escuchar.",
+                    "Porque sabés cuándo hacer reír.",
+                    "Porque sos atenta con los pequeños detalles.",
+                    "Porque me gusta tu forma de agradecer.",
+                    "Porque sabés transmitir ternura.",
+                    "Porque tu manera de querer es especial.",
+                    "Porque sos capaz de hacer sentir acompañada a una persona.",
+                    "Porque tenés un corazón lleno de cosas bonitas.",
+                    "Porque me encanta la persona que sos cuando querés a alguien."
+                ]
+            },
+            {
+                categoria: "Las cosas que admiro de vos",
+                items: [
+                    "Porque admiro tu inteligencia.",
+                    "Porque admiro tus esfuerzos.",
+                    "Porque admiro tus sueños.",
+                    "Porque admiro tu creatividad.",
+                    "Porque admiro tu valentía.",
+                    "Porque admiro tu manera de pensar.",
+                    "Porque admiro tu determinación.",
+                    "Porque admiro tus talentos.",
+                    "Porque admiro tus ideas.",
+                    "Porque admiro tu capacidad de aprender.",
+                    "Porque admiro cómo enfrentás los desafíos.",
+                    "Porque admiro tu imaginación.",
+                    "Porque admiro tus metas.",
+                    "Porque admiro tu paciencia.",
+                    "Porque admiro tu sinceridad.",
+                    "Porque admiro tu fortaleza.",
+                    "Porque admiro tu forma de expresarte.",
+                    "Porque admiro tu capacidad de escuchar.",
+                    "Porque admiro tu independencia.",
+                    "Porque admiro tu dedicación.",
+                    "Porque admiro lo mucho que podés lograr.",
+                    "Porque admiro tus conocimientos.",
+                    "Porque admiro tus opiniones.",
+                    "Porque admiro tu curiosidad.",
+                    "Porque admiro tus ganas de mejorar.",
+                    "Porque admiro cómo defendés tus ideas.",
+                    "Porque admiro tu personalidad.",
+                    "Porque admiro tu entusiasmo.",
+                    "Porque admiro tu capacidad de soñar.",
+                    "Porque admiro tu forma de resolver problemas.",
+                    "Porque admiro tu sentido del humor.",
+                    "Porque admiro tu manera de aprender de los errores.",
+                    "Porque admiro tu capacidad de seguir adelante.",
+                    "Porque admiro tus habilidades.",
+                    "Porque admiro tu forma de ver la vida.",
+                    "Porque admiro tu dedicación a lo que te gusta.",
+                    "Porque admiro tu originalidad.",
+                    "Porque admiro tus logros.",
+                    "Porque admiro tus pequeñas victorias.",
+                    "Porque admiro tu esfuerzo incluso cuando nadie lo ve.",
+                    "Porque admiro tus ganas de descubrir cosas.",
+                    "Porque admiro tu capacidad de crear.",
+                    "Porque admiro tu manera de expresarte.",
+                    "Porque admiro tu entusiasmo por tus pasatiempos.",
+                    "Porque admiro tus cualidades.",
+                    "Porque admiro cómo te esforzás por lo que querés.",
+                    "Porque admiro tu capacidad de sorprenderme.",
+                    "Porque admiro la persona en la que te convertís cada día.",
+                    "Porque siempre encuentro algo nuevo que admirar de vos.",
+                    "Porque estoy orgulloso de la persona que sos."
+                ]
+            },
+            {
+                categoria: "Tus gustos y tu mundo",
+                items: [
+                    "Porque me gusta conocer tus canciones favoritas.",
+                    "Porque me encanta saber qué películas te gustan.",
+                    "Porque disfruto conocer tus series favoritas.",
+                    "Porque me gusta escuchar sobre tus pasatiempos.",
+                    "Porque me encantan tus gustos musicales.",
+                    "Porque me gusta conocer tus comidas favoritas.",
+                    "Porque me encanta cuando hablás de tus personajes favoritos.",
+                    "Porque me gusta descubrir tus juegos favoritos.",
+                    "Porque disfruto tus recomendaciones.",
+                    "Porque me encanta conocer tus sueños.",
+                    "Porque me gustan tus gustos particulares.",
+                    "Porque me encanta cuando hablás de algo que te apasiona.",
+                    "Porque me gusta saber qué te hace feliz.",
+                    "Porque disfruto conocer tus lugares favoritos.",
+                    "Porque me encantan tus opiniones sobre películas.",
+                    "Porque me gusta saber qué libros te interesan.",
+                    "Porque me encanta conocer tus artistas favoritos.",
+                    "Porque disfruto descubrir tus talentos.",
+                    "Porque me gusta aprender cosas de tu mundo.",
+                    "Porque me encanta cuando compartís tus intereses.",
+                    "Porque me gustan tus canciones dedicadas.",
+                    "Porque me encanta conocer tus pequeñas obsesiones.",
+                    "Porque disfruto cuando me recomendás algo nuevo.",
+                    "Porque me gusta conocer tus tradiciones favoritas.",
+                    "Porque me encanta saber qué te emociona.",
+                    "Porque me gusta conocer tus colores favoritos.",
+                    "Porque disfruto descubrir tus gustos más curiosos.",
+                    "Porque me encanta cuando defendés tu personaje favorito.",
+                    "Porque me gusta saber qué cosas te hacen reír.",
+                    "Porque me encanta conocer tus planes ideales.",
+                    "Porque disfruto escuchar tus historias favoritas.",
+                    "Porque me gusta saber qué lugares querés visitar.",
+                    "Porque me encanta cuando hablás de tus mascotas.",
+                    "Porque me gustan tus gustos aunque sean diferentes a los míos.",
+                    "Porque me encanta descubrir música gracias a vos.",
+                    "Porque me gusta conocer tus comidas preferidas.",
+                    "Porque disfruto tus recomendaciones de entretenimiento.",
+                    "Porque me encanta conocer tu lado artístico.",
+                    "Porque me gusta escuchar tus teorías.",
+                    "Porque me encanta conocer las cosas que te hacen ilusión.",
+                    "Porque cada gusto tuyo me permite conocerte mejor.",
+                    "Porque me gusta compartir mis intereses con vos.",
+                    "Porque me encanta descubrir cosas en común.",
+                    "Porque me gustan nuestras diferencias.",
+                    "Porque tu mundo es interesante.",
+                    "Porque me encanta cuando compartís tus descubrimientos.",
+                    "Porque disfruto aprender sobre lo que te apasiona.",
+                    "Porque me gusta escuchar tus opiniones.",
+                    "Porque me encanta conocer cada pequeño detalle de tus gustos.",
+                    "Porque tu forma de disfrutar las cosas es especial."
+                ]
+            },
+            {
+                categoria: "Las cosas que te hacen única",
+                items: [
+                    "Porque tenés una forma especial de hablar.",
+                    "Porque tenés expresiones que solo vos usás.",
+                    "Porque tenés un humor único.",
+                    "Porque tus ideas son interesantes.",
+                    "Porque tenés una manera particular de reírte.",
+                    "Porque tenés ocurrencias inesperadas.",
+                    "Porque tus mensajes tienen tu esencia.",
+                    "Porque tenés una manera especial de contar historias.",
+                    "Porque tus reacciones son adorables.",
+                    "Porque tenés una imaginación increíble.",
+                    "Porque tenés una forma única de expresarte.",
+                    "Porque tus gustos te representan.",
+                    "Porque tenés detalles que nadie más tiene.",
+                    "Porque tus bromas tienen tu estilo.",
+                    "Porque tenés una personalidad inolvidable.",
+                    "Porque sos impredecible de una manera divertida.",
+                    "Porque tenés frases que nunca olvido.",
+                    "Porque tu manera de pensar me sorprende.",
+                    "Porque tenés una forma especial de ver las cosas.",
+                    "Porque sos original.",
+                    "Porque tenés una esencia que no se puede copiar.",
+                    "Porque tus reacciones me hacen sonreír.",
+                    "Porque tenés una manera adorable de emocionarte.",
+                    "Porque tus ocurrencias hacen especiales las conversaciones.",
+                    "Porque tenés una forma particular de demostrar entusiasmo.",
+                    "Porque tus pequeñas manías son parte de vos.",
+                    "Porque tenés una manera única de escribir.",
+                    "Porque sos interesante incluso cuando no lo intentás.",
+                    "Porque tenés una forma especial de sorprenderme.",
+                    "Porque tu personalidad no se parece a ninguna otra.",
+                    "Porque tenés una manera divertida de contar las cosas.",
+                    "Porque tus comentarios inesperados me encantan.",
+                    "Porque tenés una forma especial de hacer preguntas.",
+                    "Porque tus ideas siempre me hacen pensar.",
+                    "Porque sos una persona llena de sorpresas.",
+                    "Porque tenés una manera especial de emocionarte por las cosas.",
+                    "Porque tus pequeños gestos te representan.",
+                    "Porque tenés una esencia preciosa.",
+                    "Porque sos inolvidable.",
+                    "Porque nunca sos aburrida.",
+                    "Porque tenés una manera única de hacerme reír.",
+                    "Porque tus palabras tienen tu propio estilo.",
+                    "Porque me encanta tu espontaneidad.",
+                    "Porque tenés una forma especial de disfrutar la vida.",
+                    "Porque sos irrepetible.",
+                    "Porque tenés una personalidad que no cambiaría por otra.",
+                    "Porque sos una mezcla de cualidades maravillosas.",
+                    "Porque siempre encuentro algo nuevo que me encanta de vos.",
+                    "Porque tenés muchísimas cosas que te hacen especial.",
+                    "Porque nadie podría ser exactamente como vos."
+                ]
+            },
+            {
+                categoria: "Lo que me encanta de nuestra conexión",
+                items: [
+                    "Porque podemos hablar de cualquier cosa.",
+                    "Porque compartimos momentos especiales.",
+                    "Porque me gusta nuestra confianza.",
+                    "Porque podemos reírnos juntos.",
+                    "Porque disfruto nuestras conversaciones.",
+                    "Porque me gusta cómo nos entendemos.",
+                    "Porque tenemos bromas que solo nosotros comprendemos.",
+                    "Porque me encanta compartir mis pensamientos con vos.",
+                    "Porque puedo contarte mis ideas.",
+                    "Porque me gusta conocer tu opinión.",
+                    "Porque nuestras conversaciones nunca son iguales.",
+                    "Porque podemos aprender uno del otro.",
+                    "Porque me gusta compartir mis alegrías con vos.",
+                    "Porque disfruto escuchar tus historias.",
+                    "Porque me encanta cuando coincidimos.",
+                    "Porque podemos hablar de cosas importantes.",
+                    "Porque también podemos hablar de tonterías.",
+                    "Porque me gusta nuestra complicidad.",
+                    "Porque disfruto nuestras diferencias.",
+                    "Porque podemos descubrir cosas juntos.",
+                    "Porque me gusta cómo compartimos nuestros días.",
+                    "Porque nuestras conversaciones me dejan recuerdos bonitos.",
+                    "Porque me encanta cuando entendés mis bromas.",
+                    "Porque me gusta cuando compartimos nuestras canciones.",
+                    "Porque podemos apoyarnos mutuamente.",
+                    "Porque me encanta nuestra manera de comunicarnos.",
+                    "Porque disfruto nuestros momentos espontáneos.",
+                    "Porque me gusta cuando compartimos nuestras metas.",
+                    "Porque me encanta conocer tus pensamientos.",
+                    "Porque nuestra conexión es especial para mí.",
+                    "Porque me gusta cómo nos complementamos.",
+                    "Porque podemos aprender cosas nuevas juntos.",
+                    "Porque me encanta cuando encontramos temas para hablar.",
+                    "Porque nuestras conversaciones pueden durar muchísimo.",
+                    "Porque me gusta compartir mis logros con vos.",
+                    "Porque disfruto escuchar tus logros.",
+                    "Porque me encanta cuando nos contamos secretos inofensivos.",
+                    "Porque me gusta nuestra confianza.",
+                    "Porque puedo ser yo mismo cuando hablamos.",
+                    "Porque me encanta compartir mis momentos favoritos.",
+                    "Porque podemos crear recuerdos desde cualquier lugar.",
+                    "Porque me gusta cuando compartimos nuestras ocurrencias.",
+                    "Porque nuestra comunicación me importa.",
+                    "Porque me encanta descubrir cómo pensás.",
+                    "Porque disfruto aprender de tus experiencias.",
+                    "Porque me gusta cuando hablamos de nuestros sueños.",
+                    "Porque podemos celebrar las pequeñas cosas.",
+                    "Porque me encanta nuestra manera de reírnos.",
+                    "Porque cada conversación me acerca más a conocerte.",
+                    "Porque me gusta lo que hemos construido juntos."
+                ]
+            },
+            {
+                categoria: "Las cosas que deseo para vos",
+                items: [
+                    "Porque quiero verte cumplir tus sueños.",
+                    "Porque deseo que siempre tengas motivos para sonreír.",
+                    "Porque quiero verte alcanzar tus metas.",
+                    "Porque deseo que nunca dejés de soñar.",
+                    "Porque quiero que te sintás orgullosa de vos misma.",
+                    "Porque deseo que descubrás cosas maravillosas.",
+                    "Porque quiero que tengas días preciosos.",
+                    "Porque deseo que recibás todo el cariño que merecés.",
+                    "Porque quiero verte disfrutar de tus logros.",
+                    "Porque deseo que nunca olvidés lo valiosa que sos.",
+                    "Porque quiero que conozcás lugares increíbles.",
+                    "Porque deseo que cumplás tus deseos.",
+                    "Porque quiero que siempre tengás oportunidades bonitas.",
+                    "Porque deseo que encuentres motivos para emocionarte.",
+                    "Porque quiero que sigás descubriendo tus talentos.",
+                    "Porque deseo que nunca perdás tu creatividad.",
+                    "Porque quiero que te sintás querida.",
+                    "Porque deseo que tengas muchas experiencias felices.",
+                    "Porque quiero que siempre confiés en tus capacidades.",
+                    "Porque deseo que logrés todo lo que te propongás.",
+                    "Porque quiero verte crecer y aprender.",
+                    "Porque deseo que nunca dejés de disfrutar las pequeñas cosas.",
+                    "Porque quiero que tengás momentos inolvidables.",
+                    "Porque deseo que siempre tengás personas que te valoren.",
+                    "Porque quiero que te sintás libre de ser vos misma.",
+                    "Porque deseo que tus días estén llenos de sorpresas bonitas.",
+                    "Porque quiero que cumplás tus metas más grandes.",
+                    "Porque deseo que siempre tengas esperanza.",
+                    "Porque quiero que descubrás nuevas pasiones.",
+                    "Porque deseo que nunca dejés de creer en tus talentos.",
+                    "Porque quiero que te pasen cosas bonitas.",
+                    "Porque deseo que recibás buenas noticias.",
+                    "Porque quiero que tengas muchos motivos para celebrar.",
+                    "Porque deseo que nunca olvidés cuánto valés.",
+                    "Porque quiero que disfrutés cada etapa de tu vida.",
+                    "Porque deseo que tus esfuerzos den frutos.",
+                    "Porque quiero que te rodeés de personas buenas.",
+                    "Porque deseo que siempre tengás razones para reír.",
+                    "Porque quiero que estés orgullosa de tus avances.",
+                    "Porque deseo que cumplás esos sueños que todavía no me contaste.",
+                    "Porque quiero que descubrás lo capaz que sos.",
+                    "Porque deseo que tengas muchas aventuras bonitas.",
+                    "Porque quiero que nunca perdás tu esencia.",
+                    "Porque deseo que cada año te traiga nuevas oportunidades.",
+                    "Porque quiero que sigás siendo tan maravillosa.",
+                    "Porque deseo que siempre encuentres algo que te ilusione.",
+                    "Porque quiero acompañarte en tus alegrías.",
+                    "Porque deseo celebrar tus pequeños y grandes logros.",
+                    "Porque quiero verte feliz siendo vos misma.",
+                    "Porque merecés muchísimas cosas bonitas."
+                ]
+            },
+            {
+                categoria: "Razones pequeñas pero especiales",
+                items: [
+                    "Porque me gusta cómo decís mi nombre.",
+                    "Porque me encanta cuando me saludás.",
+                    "Porque amo recibir tus mensajes.",
+                    "Porque me gusta cuando me contás algo sin importancia.",
+                    "Porque me encanta cuando me mandás una canción.",
+                    "Porque me gusta cuando compartís un meme.",
+                    "Porque amo tus mensajes inesperados.",
+                    "Porque me gusta cuando me preguntás algo curioso.",
+                    "Porque me encanta cuando me contás un sueño.",
+                    "Porque me gusta cuando me hablás de tus mascotas.",
+                    "Porque amo cuando me recomendás una película.",
+                    "Porque me encanta cuando compartís una fotografía.",
+                    "Porque me gusta cuando me contás algo gracioso.",
+                    "Porque amo tus notas de voz.",
+                    "Porque me encanta cuando me deseás suerte.",
+                    "Porque me gusta cuando celebrás mis logros.",
+                    "Porque amo cuando te acordás de mí.",
+                    "Porque me encanta cuando me mandás algo que te gustó.",
+                    "Porque me gusta cuando compartís tus pensamientos aleatorios.",
+                    "Porque amo tus mensajes de buenas noches.",
+                    "Porque me encanta cuando me contás qué comiste.",
+                    "Porque me gusta cuando me hablás de tus planes.",
+                    "Porque amo cuando me contás cómo te fue.",
+                    "Porque me encanta cuando me mandás stickers.",
+                    "Porque me gusta cuando compartís tus dibujos.",
+                    "Porque amo cuando me contás algo que te emociona.",
+                    "Porque me encanta cuando me hacés reír.",
+                    "Porque me gusta cuando me hablás de tus amigos.",
+                    "Porque amo tus recomendaciones musicales.",
+                    "Porque me encanta cuando me contás tus anécdotas.",
+                    "Porque me gusta cuando compartís tus logros.",
+                    "Porque amo tus ocurrencias.",
+                    "Porque me encanta cuando me mandás fotos de paisajes.",
+                    "Porque me gusta cuando compartís tus momentos favoritos.",
+                    "Porque amo cuando me preguntás mi opinión.",
+                    "Porque me encanta cuando me contás algo nuevo.",
+                    "Porque me gusta cuando me hablás de tus proyectos.",
+                    "Porque amo cuando compartimos canciones.",
+                    "Porque me encanta cuando me mandás algo inesperado.",
+                    "Porque me gusta cuando me contás tus pequeñas victorias.",
+                    "Porque amo cuando me incluís en tus historias.",
+                    "Porque me encanta cuando me hablás de tus sueños.",
+                    "Porque me gusta cuando compartís tus descubrimientos.",
+                    "Porque amo cuando me contás tus ideas.",
+                    "Porque me encanta cuando me mandás un mensaje solo para saludar.",
+                    "Porque me gusta cuando me contás algo que te hizo feliz.",
+                    "Porque amo cuando me compartís tus pensamientos.",
+                    "Porque me encanta cuando me hacés parte de tu día.",
+                    "Porque me gustan hasta nuestras conversaciones más simples.",
+                    "Porque cualquier detalle tuyo puede alegrarme."
+                ]
+            },
+            {
+                categoria: "Porque sos importante para mí",
+                items: [
+                    "Porque ocupás un lugar especial en mi vida.",
+                    "Porque tu felicidad me importa.",
+                    "Porque tus sueños me interesan.",
+                    "Porque me importa cómo te sentís.",
+                    "Porque quiero escuchar lo que tenés que decir.",
+                    "Porque valoro tu tiempo.",
+                    "Porque respeto tus opiniones.",
+                    "Porque me importa tu bienestar.",
+                    "Porque valoro tu confianza.",
+                    "Porque me encanta tenerte en mi vida.",
+                    "Porque agradezco haberte conocido.",
+                    "Porque sos alguien a quien admiro.",
+                    "Porque valoro cada momento que compartimos.",
+                    "Porque me importa lo que pensás.",
+                    "Porque quiero conocer cada versión de vos.",
+                    "Porque tus palabras tienen importancia para mí.",
+                    "Porque respeto tus decisiones.",
+                    "Porque me gusta apoyarte.",
+                    "Porque quiero celebrar tus éxitos.",
+                    "Porque valoro tu sinceridad.",
+                    "Porque me gusta aprender de vos.",
+                    "Porque me importa tu opinión.",
+                    "Porque quiero que sepás que sos importante.",
+                    "Porque disfruto compartir mi tiempo con vos.",
+                    "Porque agradezco cada conversación.",
+                    "Porque me gusta que formes parte de mis recuerdos.",
+                    "Porque quiero que te sintás valorada.",
+                    "Porque respeto tu espacio.",
+                    "Porque valoro tu forma de pensar.",
+                    "Porque me importa lo que te hace feliz.",
+                    "Porque quiero escuchar tus historias.",
+                    "Porque agradezco tus pequeños detalles.",
+                    "Porque sos una persona que admiro muchísimo.",
+                    "Porque tu presencia tiene un significado especial.",
+                    "Porque me importa lo que soñás.",
+                    "Porque valoro que seas auténtica.",
+                    "Porque me gusta compartir mis alegrías con vos.",
+                    "Porque quiero verte alcanzar tus objetivos.",
+                    "Porque tu compañía significa mucho.",
+                    "Porque valoro la confianza que compartimos.",
+                    "Porque me gusta que podamos aprender juntos.",
+                    "Porque agradezco los momentos que vivimos.",
+                    "Porque me importa tu manera de ver el mundo.",
+                    "Porque quiero que siempre te sintás escuchada.",
+                    "Porque respeto tu individualidad.",
+                    "Porque me encanta conocer tus diferentes facetas.",
+                    "Porque sos alguien que quiero cuidar con respeto.",
+                    "Porque me gusta demostrarte cariño.",
+                    "Porque me alegra que existás.",
+                    "Porque conocerme con vos ha sido algo precioso."
+                ]
+            },
+            {
+                categoria: "Razones sobre nuestro futuro",
+                items: [
+                    "Porque quiero crear más recuerdos con vos.",
+                    "Porque me ilusionan nuestras próximas conversaciones.",
+                    "Porque quiero compartir nuevas canciones.",
+                    "Porque me gustaría conocer más lugares juntos.",
+                    "Porque quiero descubrir nuevas cosas a tu lado.",
+                    "Porque me emociona imaginar nuevas aventuras.",
+                    "Porque quiero celebrar muchos cumpleaños.",
+                    "Porque me gustaría compartir nuevas experiencias.",
+                    "Porque quiero seguir aprendiendo de vos.",
+                    "Porque me ilusiona conocer más de tu mundo.",
+                    "Porque quiero escuchar muchas más historias tuyas.",
+                    "Porque me gustaría ver tus futuros logros.",
+                    "Porque quiero compartir nuevas películas.",
+                    "Porque me ilusiona conocer tus próximos sueños.",
+                    "Porque quiero seguir riéndome con vos.",
+                    "Porque me gustaría crear nuevas tradiciones.",
+                    "Porque quiero conocer tus futuras canciones favoritas.",
+                    "Porque me ilusiona descubrir nuevos pasatiempos juntos.",
+                    "Porque quiero seguir disfrutando nuestras llamadas.",
+                    "Porque me gustaría compartir nuevas celebraciones.",
+                    "Porque quiero escuchar tus nuevas ideas.",
+                    "Porque me emociona imaginar nuestras próximas aventuras.",
+                    "Porque quiero seguir conociendo tus gustos.",
+                    "Porque me gustaría acompañarte en tus proyectos.",
+                    "Porque quiero celebrar cada pequeño logro.",
+                    "Porque me ilusiona seguir creando momentos especiales.",
+                    "Porque quiero tener más fotografías bonitas.",
+                    "Porque me gustaría conocer tus nuevos lugares favoritos.",
+                    "Porque quiero seguir compartiendo mis días con vos.",
+                    "Porque me emociona todo lo que todavía podemos descubrir.",
+                    "Porque quiero escuchar más de tus sueños.",
+                    "Porque me gustaría compartir nuevas experiencias.",
+                    "Porque quiero seguir aprendiendo cosas contigo.",
+                    "Porque me ilusionan nuestros próximos recuerdos.",
+                    "Porque quiero conocer las versiones futuras de vos.",
+                    "Porque me gustaría seguir compartiendo nuestras ocurrencias.",
+                    "Porque quiero tener más razones para sonreír juntos.",
+                    "Porque me emociona pensar en nuevas sorpresas.",
+                    "Porque quiero seguir disfrutando de tu compañía.",
+                    "Porque me gustaría compartir más momentos especiales.",
+                    "Porque quiero conocer tus futuros proyectos.",
+                    "Porque me ilusiona descubrir nuevos intereses.",
+                    "Porque quiero seguir escuchando tu risa.",
+                    "Porque me gustaría celebrar tus sueños cumplidos.",
+                    "Porque quiero compartir más momentos sencillos.",
+                    "Porque me emociona todo lo que nos falta por conocer.",
+                    "Porque cada día contigo suma algo bonito.",
+                    "Porque quiero seguir estando presente en tu vida.",
+                    "Porque me alegra pensar en todo lo bueno que viene.",
+                    "Porque quiero seguir amándote y cuidándote cada día."
+                ]
+            },
+            {
+                categoria: "Detalles que me enamoran de vos",
+                items: [
+                    "Porque tenés una mirada que me atrapa.",
+                    "Porque me encanta cómo te iluminan los ojos cuando hablas de algo que te gusta.",
+                    "Porque tenés un corazón enorme que se nota en todo lo que hacés.",
+                    "Porque me gusta cómo te reís cuando algo te toma por sorpresa.",
+                    "Porque tenés una forma muy tuya de hacer que todo parezca más fácil.",
+                    "Porque me encanta cuando te ponés seria un segundo y después te reís.",
+                    "Porque tenés una dulzura natural que no se aprende en ningún lado.",
+                    "Porque me gusta cómo me hacés sentir en paz incluso en días pesados.",
+                    "Porque tenés un encanto que no necesita adornos.",
+                    "Porque me encanta cómo te expresás cuando estás entusiasmada.",
+                    "Porque tenés una sensibilidad preciosa para entender lo que siento.",
+                    "Porque me gusta cuando me contás tus ideas aunque parezcan locas.",
+                    "Porque tenés una forma única de darle color a mis días.",
+                    "Porque me encanta cuando te acordás de los pequeños detalles.",
+                    "Porque tenés una risa que me saca una sonrisa al instante.",
+                    "Porque me gusta cómo te ves cuando estás tranquila.",
+                    "Porque tenés una manera muy bonita de acompañar.",
+                    "Porque me encanta cuando compartís tus momentos simples conmigo.",
+                    "Porque tenés una sinceridad que se siente real y limpia.",
+                    "Porque me gusta cómo hacés que cada charla valga la pena.",
+                    "Porque tenés una energía que me levanta el ánimo.",
+                    "Porque me encanta cuando te emocionás por cosas chiquitas.",
+                    "Porque tenés un modo muy especial de hacer sentir bien a los demás.",
+                    "Porque me gusta cuando me hablás con tanta confianza.",
+                    "Porque tenés una ternura que me derrite.",
+                    "Porque me encanta cómo sos cuando nadie te está mirando.",
+                    "Porque tenés una forma muy linda de ver lo bueno de la vida.",
+                    "Porque me gusta cuando me mandás un mensaje justo cuando más lo necesitaba.",
+                    "Porque tenés una chispa que hace que todo sea más divertido.",
+                    "Porque me encanta cómo me escuchás sin juzgar.",
+                    "Porque tenés una manera muy dulce de dar cariño.",
+                    "Porque me gusta cuando te ponés feliz por mis cosas.",
+                    "Porque tenés una presencia que se extraña un montón.",
+                    "Porque me encanta cómo combinás ternura y carácter.",
+                    "Porque tenés una forma única de hacer que me sienta elegido.",
+                    "Porque me gusta cuando nos reímos hasta que duele.",
+                    "Porque tenés una manera muy especial de iluminar cualquier momento.",
+                    "Porque me encanta cuando compartís tus gustos sin filtro.",
+                    "Porque tenés una nobleza que te hace destacar.",
+                    "Porque me gusta cómo hacés que los días comunes tengan magia.",
+                    "Porque tenés una forma muy tuya de decir las cosas.",
+                    "Porque me encanta cuando te emocionás recordando algo lindo.",
+                    "Porque tenés una calidez que se siente a kilómetros.",
+                    "Porque me gusta cuando hacés planes pensados con cariño.",
+                    "Porque tenés una forma muy bonita de ser vos misma.",
+                    "Porque me encanta cuando me hacés reír con una sola frase.",
+                    "Porque tenés una dulzura que me hace quererte más cada día.",
+                    "Porque me gusta cómo hacés que me sienta en casa.",
+                    "Porque tenés un lugar que nadie más podría ocupar.",
+                    "Porque cada cosa que hacés me recuerda por qué te amo."
+                ]
+            },
+            {
+                categoria: "Promesas y cariño infinito",
+                items: [
+                    "Porque quiero cuidarte hoy y siempre.",
+                    "Porque quiero ser un apoyo real en cada paso que des.",
+                    "Porque me importa tu felicidad por encima de todo.",
+                    "Porque quiero estar ahí en tus días buenos y en los difíciles.",
+                    "Porque te elijo una y mil veces sin dudarlo.",
+                    "Porque quiero verte brillar siempre.",
+                    "Porque amo la vida que compartimos.",
+                    "Porque quiero seguir construyendo nuestra historia juntos.",
+                    "Porque me encanta lo que siento cuando pienso en vos.",
+                    "Porque sos mi persona favorita en este mundo.",
+                    "Porque quiero acompañarte a cumplir cada sueño.",
+                    "Porque me gusta cómo encajás en mi vida.",
+                    "Porque quiero que nunca te falte amor ni alegría.",
+                    "Porque me fascina todo lo que sos.",
+                    "Porque quiero seguir enamorándome de vos cada día.",
+                    "Porque me hace feliz saber que existís.",
+                    "Porque quiero cuidarte con respeto, paciencia y cariño.",
+                    "Porque me encanta cómo me hacés sentir completo.",
+                    "Porque quiero celebrar cada año más a tu lado.",
+                    "Porque me gusta cada detalle de nuestra historia.",
+                    "Porque quiero darte siempre lo mejor de mí.",
+                    "Porque me encanta ver lo lejos que podés llegar.",
+                    "Porque quiero seguir siendo tu compañero.",
+                    "Porque me hace ilusión cada nuevo día contigo.",
+                    "Porque quiero que sientas siempre cuánto te quiero.",
+                    "Porque me encanta cómo me hacés sonreír sin esfuerzo.",
+                    "Porque quiero estar a tu lado cuando necesites un abrazo.",
+                    "Porque me gusta lo auténtico que es lo nuestro.",
+                    "Porque quiero seguir descubriendo todo lo hermoso que tenés.",
+                    "Porque me encanta la paz que me da quererte.",
+                    "Porque quiero apoyarte en tus locuras y en tus metas.",
+                    "Porque me hace muy feliz poder llamarte mi niña.",
+                    "Porque quiero que nunca dudes de lo mucho que valés.",
+                    "Porque me gusta cómo cada día contigo es un regalo.",
+                    "Porque quiero seguir cuidando este cariño tan bonito.",
+                    "Porque me encanta cuando me mirás con complicidad.",
+                    "Porque quiero que tengas siempre motivos para estar orgullosa de vos.",
+                    "Porque me gusta la dulzura con la que me hablás.",
+                    "Porque quiero estar presente en tus alegrías más grandes.",
+                    "Porque me encanta cómo me hacés sentir querido cada día.",
+                    "Porque quiero seguir sumando momentos inolvidables.",
+                    "Porque me gusta lo natural que fluye todo entre nosotros.",
+                    "Porque quiero que sepas que siempre tenés un lugar conmigo.",
+                    "Porque me encanta cómo me hacés querer ser mejor persona.",
+                    "Porque quiero regalarte mil sonrisas más.",
+                    "Porque me gusta lo especial que es todo lo que compartimos.",
+                    "Porque quiero seguir cuidando tu corazón.",
+                    "Porque me encanta amarte con todo lo que soy.",
+                    "Porque no me alcanzan las palabras para resumir lo que siento.",
+                    "Porque por estas y mil razones más, te amo con todo mi corazón."
+                ]
+            }
+        ];
+
+        const todasLasRazones = [];
+        seccionesRazones.forEach((sec) => {
+            sec.items.forEach((texto) => {
+                todasLasRazones.push({
+                    categoria: sec.categoria,
+                    texto: texto
+                });
+            });
+        });
+
+        let indiceRazonActual = 0;
+
+        function mostrarRazonActual() {
+            const razon = todasLasRazones[indiceRazonActual];
+            const contadorEl = document.getElementById("contadorRazon");
+            const categoriaEl = document.getElementById("categoriaRazon");
+            const textoEl = document.getElementById("textoRazon");
+
+            if (contadorEl && categoriaEl && textoEl && razon) {
+                contadorEl.textContent = `Razón ${indiceRazonActual + 1} de ${todasLasRazones.length}`;
+                categoriaEl.textContent = razon.categoria;
+                textoEl.textContent = razon.texto;
+            }
+        }
+
+        function siguienteRazon() {
+            indiceRazonActual = (indiceRazonActual + 1) % todasLasRazones.length;
+            mostrarRazonActual();
+        }
+
+        function anteriorRazon() {
+            indiceRazonActual = (indiceRazonActual - 1 + todasLasRazones.length) % todasLasRazones.length;
+            mostrarRazonActual();
+        }
+
+        function razonAleatoria() {
+            if (todasLasRazones.length <= 1) return;
+            let nuevoIndice = Math.floor(Math.random() * todasLasRazones.length);
+            if (nuevoIndice === indiceRazonActual) {
+                nuevoIndice = (nuevoIndice + 1) % todasLasRazones.length;
+            }
+            indiceRazonActual = nuevoIndice;
+            mostrarRazonActual();
+        }
+
+        function irACategoria(indiceSeccion) {
+            if (indiceSeccion === "todas") {
+                indiceRazonActual = 0;
+                mostrarRazonActual();
+                return;
+            }
+            const idx = parseInt(indiceSeccion, 10);
+            let acumulado = 0;
+            for (let i = 0; i < idx; i++) {
+                acumulado += seccionesRazones[i].items.length;
+            }
+            indiceRazonActual = acumulado;
+            mostrarRazonActual();
+        }
+
+        function alternarListaCompleta() {
+            const lista = document.getElementById("listaCompletaRazones");
+            const btn = document.getElementById("btnListaCompleta");
+            if (!lista || !btn) return;
+
+            if (lista.style.display === "block") {
+                lista.style.display = "none";
+                btn.textContent = "Ver las 1000 razones en lista";
+            } else {
+                if (lista.innerHTML.trim() === "") {
+                    let htmlLista = "";
+                    let globalNum = 1;
+                    seccionesRazones.forEach((sec) => {
+                        htmlLista += `<h3>${sec.categoria}</h3>`;
+                        sec.items.forEach((item) => {
+                            htmlLista += `<p><strong>${globalNum}.</strong> ${item}</p>`;
+                            globalNum++;
+                        });
+                    });
+                    lista.innerHTML = htmlLista;
+                }
+                lista.style.display = "block";
+                btn.textContent = "Ocultar lista completa";
+            }
+        }
+
+
+        /* RULETA DÍA 23 (1 SOLO INTENTO) */
+
+        const opcionesRuleta = [
+            { texto: "$4 dólares ", color: "#2d8a68", esFail: false },
+            { texto: "Fail", color: "#b83b4d", esFail: true },
+            { texto: "Un peluche ", color: "#d46a92", esFail: false },
+            { texto: "Fail ", color: "#7a3048", esFail: true },
+            { texto: "Regalo sorpresa ", color: "#3d7ea6", esFail: false }
+        ];
+
+        const STORAGE_KEY_RULETA = "ruletaLeslyDia23";
+        let girandoRuleta = false;
+
+        function dibujarRuleta() {
+            const canvas = document.getElementById("canvasRuleta");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const total = opcionesRuleta.length;
+            const arco = (2 * Math.PI) / total;
+            const radio = canvas.width / 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < total; i++) {
+                const anguloInicio = i * arco - Math.PI / 2;
+                const anguloFin = anguloInicio + arco;
+
+                ctx.beginPath();
+                ctx.moveTo(radio, radio);
+                ctx.arc(radio, radio, radio - 2, anguloInicio, anguloFin);
+                ctx.closePath();
+                ctx.fillStyle = opcionesRuleta[i].color;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#ffc5e2";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(radio, radio);
+                ctx.rotate(anguloInicio + arco / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 14px Arial";
+                ctx.fillText(opcionesRuleta[i].texto, radio - 16, 5);
+                ctx.restore();
+            }
+        }
+
+        function girarRuleta() {
+            if (girandoRuleta) return;
+            if (localStorage.getItem(STORAGE_KEY_RULETA)) return;
+
+            girandoRuleta = true;
+            const btnGirar = document.getElementById("btnGirarRuleta");
+            const canvas = document.getElementById("canvasRuleta");
+            const resultadoEl = document.getElementById("resultadoRuleta");
+
+            if (btnGirar) btnGirar.disabled = true;
+
+            const total = opcionesRuleta.length;
+            const gradosPorSector = 360 / total;
+            const indiceGanador = Math.floor(Math.random() * total);
+
+            const centroSector = indiceGanador * gradosPorSector + gradosPorSector / 2;
+            const vueltasExtra = 6 * 360;
+            const anguloFinal = vueltasExtra + (360 - centroSector);
+
+            canvas.style.transform = `rotate(${anguloFinal}deg)`;
+
+            setTimeout(() => {
+                const ganado = opcionesRuleta[indiceGanador];
+                let mensajeFinal = "";
+
+                if (ganado.esFail) {
+                    mensajeFinal = `Te salió: ${ganado.texto} — ¡Ay mi niña, tocó fail esta vez! (Ya usaste tu único intento )`;
+                } else {
+                    mensajeFinal = ` ¡Felicidades mi princesa! Ganaste: ${ganado.texto}  (Tómale captura para reclamarlo )`;
+                }
+
+                localStorage.setItem(STORAGE_KEY_RULETA, JSON.stringify({
+                    indice: indiceGanador,
+                    angulo: anguloFinal,
+                    mensaje: mensajeFinal
+                }));
+
+                if (resultadoEl) {
+                    resultadoEl.style.display = "block";
+                    resultadoEl.textContent = mensajeFinal;
+                }
+
+                girandoRuleta = false;
+            }, 4600);
+        }
+
+
+        /* ABRIR PUERTAS */
+
+        let intervalo = null;
+
+        function abrirPuerta(dia) {
+
+            document.getElementById("calendarioPantalla").style.display = "none";
+            document.getElementById("contenidoDia").style.display = "block";
+
+            let contenido = document.getElementById("contenido");
+
+            if (intervalo !== null) {
+                clearInterval(intervalo);
+                intervalo = null;
+            }
+
+            if (dia === 20) {
+
+                contenido.innerHTML = `
+                    <h1 class="titulo-tiempo">💚 Nuestro tiempo 💚</h1>
+
+                    <div class="cronometro">
+
+                        <div class="unidad">
+                            <span class="numero" id="dias">0</span>
+                            <span class="etiqueta">Días</span>
+                        </div>
+
+                        <div class="unidad">
+                            <span class="numero" id="horas">0</span>
+                            <span class="etiqueta">Horas</span>
+                        </div>
+
+                        <div class="unidad">
+                            <span class="numero" id="minutos">0</span>
+                            <span class="etiqueta">Minutos</span>
+                        </div>
+
+                        <div class="unidad">
+                            <span class="numero" id="segundos">0</span>
+                            <span class="etiqueta">Segundos</span>
+                        </div>
+
+                    </div>
+
+                    <p class="mensaje-tiempo">
+                      Este es todo el tiempo que tenemos juntos quiero estar para toda la vida contigo mi princesa te amoooo 💚
+
+                    </p>
+                `;
+
+                actualizarCronometro();
+
+                intervalo = setInterval(actualizarCronometro, 1000);
+
+            } else if (dia === 21) {
+
+                contenido.innerHTML = `
+                    <h1 class="titulo-dia">💚 Los 8 días más felices 💚</h1>
+
+                    <div class="carta">
+                        <p>Mi niña hermosa,</p>
+                        <p>
+                         mi niña hermosa te quiero decir lo mucho que te amo y lo que significas para mi cada dia que pasa es tan rapido que ya estamos casi para tu cumpleaños poco a poco usted esta creciendo y madurando para ser una persona mejor y eso me alegra mucho la verdad es que me siento tan feliz al lado tuyo.
+
+                        </p>
+                        <p>
+                          por que diras por que cada dia que paso contigo siento mas cosas por ti cosas que nunca a habia experimentado cada dia siempre lo agradezco por tenerte a mi lado hoy te vengo a decir que me alegra que ya casi vayas a cumplir 16 años imaginate desde los 12 años te conoci oh hasta menos por que tenias 11 años me da mucha alegria que tu y yo hayamos hecho tantas cosas juntos 
+
+                        </p>
+                        <p>
+                           gracias a dios cada dia q pasa siempre estoy con mi cumpleañera y la verdad se lo agradezco y lo amo tanto espero q estos 8 dias sean de lo mejor para ti no te rindas mi niña siempre te cuidare y te protegere en cada dia siempre estare a 10m de ti siempre te cuidare y siempre te escuchare espero q 2027 sea nuestro año y que tengamos nuevos momentos y nuevas aventuras tu y yo te amo mucho mi love 💚
+                        </p>
+                        <p>
+                            post:dime tu opinion de este dia mi niña :3
+
+                        <p>
+                           
+                        </p>
+                    </div>
+                `;
+
+            } else if (dia === 22) {
+
+                indiceRazonActual = 0;
+
+                let opcionesCategoria = `<option value="todas">Todas las categorías (${todasLasRazones.length})</option>`;
+                seccionesRazones.forEach((sec, idx) => {
+                    opcionesCategoria += `<option value="${idx}">${sec.categoria} (${sec.items.length})</option>`;
+                });
+
+                contenido.innerHTML = `
+                    <h1 class="titulo-dia">❤️ 1000 razones por las que te amo ❤️</h1>
+
+                    <div class="controles-razones">
+                        <select id="selectorCategoria" onchange="irACategoria(this.value)">
+                            ${opcionesCategoria}
+                        </select>
+                    </div>
+
+                    <div class="tarjeta-razon">
+                        <div class="contador-razon" id="contadorRazon"></div>
+                        <div class="categoria-razon" id="categoriaRazon"></div>
+                        <p class="texto-razon" id="textoRazon"></p>
+                    </div>
+
+                    <div class="controles-razones">
+                        <button onclick="anteriorRazon()">← Anterior</button>
+                        <button onclick="razonAleatoria()">🎲 Aleatoria</button>
+                        <button onclick="siguienteRazon()">Siguiente →</button>
+                    </div>
+
+                    <button id="btnListaCompleta" onclick="alternarListaCompleta()">Ver las 1000 razones en lista</button>
+
+                    <div class="lista-completa" id="listaCompletaRazones"></div>
+                `;
+
+                mostrarRazonActual();
+
+            } else if (dia === 23) {
+
+                const guardado = localStorage.getItem(STORAGE_KEY_RULETA);
+                let estadoGuardado = null;
+                if (guardado) {
+                    try {
+                        estadoGuardado = JSON.parse(guardado);
+                    } catch (e) {
+                        estadoGuardado = null;
+                    }
+                }
+
+                contenido.innerHTML = `
+                    <h1 class="titulo-dia">🎡 Ruleta de premios 🎡</h1>
+                    <p class="texto-dia">¡Gira la ruleta mi princesa! Solo tenés <strong>1 intento</strong>.</p>
+
+                    <div class="ruleta-contenedor">
+                        <div class="ruleta-puntero"></div>
+                        <canvas id="canvasRuleta" width="300" height="300"></canvas>
+                    </div>
+
+                    <button id="btnGirarRuleta" onclick="girarRuleta()" ${estadoGuardado ? "disabled" : ""}>
+                        ${estadoGuardado ? "Ya usaste tu intento ❤️" : "¡Girar ruleta!"}
+                    </button>
+
+                    <div class="resultado-ruleta" id="resultadoRuleta" style="display: ${estadoGuardado ? "block" : "none"};">
+                        ${estadoGuardado ? estadoGuardado.mensaje : ""}
+                    </div>
+                `;
+
+                dibujarRuleta();
+
+                if (estadoGuardado && estadoGuardado.angulo) {
+                    const canvas = document.getElementById("canvasRuleta");
+                    canvas.style.transition = "none";
+                    canvas.style.transform = `rotate(${estadoGuardado.angulo}deg)`;
+                }
+
+                } else if (dia === 24) {
+
+            contenido.innerHTML = `
+        <h1 class="titulo-dia">recuerdos de lesly y victor.</h1>
+
+        <p class="museo-intro">
+            nuestros momentos mas recordables entre tu y yo.
+        </p>
+
+        <div class="museo-galeria">
+
+            <div class="museo-foto" onclick="abrirFotoMuseo('./museo1.jpg', 'Un recuerdo especial')">
+                <div class="foto-placeholder">Colocá aquí la foto museo1.jpg</div>
+                <img src="./museo1.jpg" alt="Recuerdo número uno" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <h3>cuando me diste mi coca cola y estuvimos de negro.</h3>
+                <p>fue el dia mas alegre contigo que pude tener.</p>
+            </div>
+
+            <div class="museo-foto" onclick="abrirFotoMuseo('./museo2.jpg', 'De esos días bonitos')">
+                <div class="foto-placeholder">Colocá aquí la foto museo2.jpg</div>
+                <img src="./museo2.jpg" alt="Recuerdo número dos" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <h3>piano y baile</h3>
+                <p>cuando tu y yo ganamos en nuestras categorias y lo celebramos</p>
+            </div>
+
+            <div class="museo-foto" onclick="abrirFotoMuseo('./museo3.jpg', 'Una sonrisa para recordar')">
+                <div class="foto-placeholder">Colocá aquí la foto museo3.jpg</div>
+                <img src="./museo3.jpg" alt="Recuerdo número tres" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <h3>nuestra ultima foto juntos de el micro</h3>
+                <p>fue la ultima vez que estuvimos juntos en el micro y tan unidos</p>
+            </div>
+
+            <div class="museo-foto" onclick="abrirFotoMuseo('./museo4.jpg', 'Un momento nuestro')">
+                <div class="foto-placeholder">Colocá aquí la foto museo4.jpg</div>
+                <img src="./museo4.jpg" alt="Recuerdo número cuatro" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <h3>nuestro momento privado</h3>
+                <p>cuando tu me contaste tus problemas en el autobus de regreso :3.</p>
+            </div>
+
+            <div class="museo-foto" onclick="abrirFotoMuseo('./museo5.jpg', 'Y uno más para la colección')">
+                <div class="foto-placeholder">Colocá aquí la foto museo5.jpg</div>
+                <img src="./museo5.jpg" alt="Recuerdo número cinco" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                <h3>roblox en la noche</h3>
+                <p>cuando jugabamos todos los dias tu y yo .</p>
+            </div>
+
+        </div>
+
+        <div class="museo-final">
+            <h2>Eso es todo.</h2>
+            <p>Gracias por ver nuestros pequeños recuerdos.</p>
+        </div>
+
+        <div class="visor-museo" id="visorMuseo" onclick="cerrarFotoMuseo()">
+            <button class="cerrar-visor" onclick="event.stopPropagation(); cerrarFotoMuseo();">Cerrar</button>
+            <img id="imagenAmpliadaMuseo" src="" alt="Fotografía ampliada" onclick="event.stopPropagation();">
+        </div>
+    `;
+
+                 } else if (dia === 25) {
+
+    contenido.innerHTML = `
+        <h1 class="titulo-dia">Tres regalos para vos</h1>
+
+        <p class="texto-dia">
+            Hay tres regalos esperándote. Cada uno necesita
+            20 clics para abrirse. ¡Espero que te gusten!
+        </p>
+
+        <div class="regalos-contenedor">
+
+            <div class="regalo-caja">
+                <h3>Regalo 1</h3>
+                <span class="regalo-icono" id="caja1"
+                    onclick="clicRegalo(1)">🎁</span>
+                <p class="regalo-contador" id="contador1">0 / 20 clics</p>
+
+                <div class="regalo-recompensa" id="recompensa1">
+                    <h3>cuando ganamos el 3 lugar</h3>
+                    <p>estaba super feliz en ese momento por que te tenia a mi lado.</p>
+                    <img src="./regalo-foto.jpg" alt="Nuestra foto">
+                </div>
+            </div>
+
+            <div class="regalo-caja">
+                <h3>Regalo 2</h3>
+                <span class="regalo-icono" id="caja2"
+                    onclick="clicRegalo(2)">🎁</span>
+                <p class="regalo-contador" id="contador2">0 / 20 clics</p>
+
+                <div class="regalo-recompensa" id="recompensa2">
+                    <h3>Un video para vos</h3>
+                    <p>Espero que te guste esta pequeña sorpresa.</p>
+                    <video controls>
+                        <source src="./regalo-video.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <div class="regalo-caja">
+                <h3>Regalo 3</h3>
+                <span class="regalo-icono" id="caja3"
+                    onclick="clicRegalo(3)">🎁</span>
+                <p class="regalo-contador" id="contador3">0 / 20 clics</p>
+
+                <div class="regalo-recompensa" id="recompensa3">
+                    <h3>Una nueva cita</h3>
+
+                    <div class="boleto-cita">
+                        <h2>BOLETO ESPECIAL</h2>
+                        <p>Invitada: Lesly</p>
+                        <p>Acompañante: Víctor</p>
+                        <p>Fecha: Por decidir</p>
+                        <p>Lugar: Sorpresa</p>
+                        <h3>¡Estás invitada a otra cita conmigo!</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    `;
+
+            } else {
+
+                contenido.innerHTML = `
+                    <h1 class="titulo-dia">❤️ Día ${dia} ❤️</h1>
+
+                    <p class="texto-dia">
+                        Aquí irá la sorpresa del día ${dia}.
+                    </p>
+                `;
+
+            }
+
+        }
+
+
+         /* FUNCIONAMIENTO DE LOS REGALOS */
+
+let clicsRegalos = {
+    1: 0,
+    2: 0,
+    3: 0
+};
+
+let regalosAbiertos = {
+    1: false,
+    2: false,
+    3: false
+};
+
+function clicRegalo(numero) {
+
+    if (regalosAbiertos[numero]) {
+        return;
+    }
+
+    clicsRegalos[numero]++;
+
+    document.getElementById("contador" + numero).textContent =
+        clicsRegalos[numero] + " / 20 clics";
+
+    const caja = document.getElementById("caja" + numero);
+
+    caja.style.transform = "scale(0.85)";
+
+    setTimeout(() => {
+        caja.style.transform = "scale(1)";
+    }, 150);
+
+    if (clicsRegalos[numero] >= 20) {
+
+        regalosAbiertos[numero] = true;
+
+        caja.textContent = "🎀";
+        caja.style.cursor = "default";
+
+        document.getElementById("recompensa" + numero).style.display = "block";
+
+        document.getElementById("contador" + numero).textContent =
+            "¡Regalo desbloqueado!";
+    }
+}
+
+
+        /* CRONÓMETRO */
+
+        function actualizarCronometro() {
+
+            let inicio = new Date(2022, 3, 18, 12, 40, 0);
+            let ahora = new Date();
+
+            let diferencia = ahora - inicio;
+
+            let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+            let horas = Math.floor(
+                (diferencia / (1000 * 60 * 60)) % 24
+            );
+
+            let minutos = Math.floor(
+                (diferencia / (1000 * 60)) % 60
+            );
+
+            let segundos = Math.floor(
+                (diferencia / 1000) % 60
+            );
+
+            document.getElementById("dias").textContent = dias;
+            document.getElementById("horas").textContent = horas;
+            document.getElementById("minutos").textContent = minutos;
+            document.getElementById("segundos").textContent = segundos;
+
+        }
+
+
+        /* VOLVER AL CALENDARIO */
+
+        function volverCalendario() {
+
+            if (intervalo !== null) {
+                clearInterval(intervalo);
+                intervalo = null;
+            }
+
+            document.getElementById("contenidoDia").style.display = "none";
+            document.getElementById("calendarioPantalla").style.display = "block";
+
+        }
+
+        /* VISOR DE FOTOGRAFÍAS DEL MUSEO */
+
+function abrirFotoMuseo(ruta, descripcion) {
+    const visor = document.getElementById("visorMuseo");
+    const imagen = document.getElementById("imagenAmpliadaMuseo");
+
+    if (!visor || !imagen) return;
+
+    imagen.src = ruta;
+    imagen.alt = descripcion;
+    visor.classList.add("abierto");
+}
+
+function cerrarFotoMuseo() {
+    const visor = document.getElementById("visorMuseo");
+    const imagen = document.getElementById("imagenAmpliadaMuseo");
+
+    if (!visor || !imagen) return;
+
+    visor.classList.remove("abierto");
+    imagen.src = "";
+}
+
+       
+/* =====================================
+   NUEVOS DÍAS DEL CALENDARIO: 26 AL 30
+===================================== */
+
+// Guardamos la función original para conservar
+// el funcionamiento de los días anteriores.
+
+const abrirPuertaOriginal = window.abrirPuerta;
+
+
+/* =====================================
+   DÍA 26: PEQUEÑOS RETOS
+===================================== */
+
+const retosDia26 = [
+    "Decirnos tres cosas que nos gustan del otro.",
+    "Recordar nuestro momento más divertido.",
+    "Elegir una canción que nos represente.",
+    "Contarnos algo que nunca nos hayamos dicho.",
+    "Hacer un plan que queramos cumplir juntos."
+];
+
+function completarReto26(numero, elemento) {
+
+    elemento.classList.toggle("completado");
+
+    const completados = document.querySelectorAll(
+        "#listaRetos26 .completado"
+    ).length;
+
+    document.getElementById("progreso26").textContent =
+        completados + " de 5 retos completados";
+
+    if (completados === 5) {
+        document.getElementById("resultado26").style.display = "block";
+    } else {
+        document.getElementById("resultado26").style.display = "none";
+    }
+}
+
+
+/* =====================================
+   DÍA 27: NUESTRA PRÓXIMA CITA
+===================================== */
+
+function elegirCita27(nombre, descripcion) {
+
+    const resultado = document.getElementById("resultado27");
+
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <h3>Entonces tenemos un plan</h3>
+
+        <p>
+            Nuestra próxima cita será:
+        </p>
+
+        <h2>${nombre}</h2>
+
+        <p>${descripcion}</p>
+
+        <p>
+            Ahora solo queda encontrar el momento
+            perfecto para hacerlo realidad.
+        </p>
+    `;
+}
+
+
+/* =====================================
+   DÍA 28: PREGUNTAS
+===================================== */
+
+const preguntasDia28 = [
+    "¿Cuál fue el momento en el que más te reíste conmigo?",
+    "¿Qué canción te recuerda a nosotros?",
+    "¿Qué lugar te gustaría visitar conmigo?",
+    "¿Cuál es un recuerdo nuestro que nunca olvidarías?",
+    "¿Qué actividad te gustaría que hiciéramos juntos?",
+    "¿Qué fue lo primero que pensaste de mí?",
+    "¿Qué es algo nuevo que quisieras aprender conmigo?",
+    "¿Cuál ha sido tu día favorito conmigo?",
+    "¿Qué película te gustaría ver juntos?",
+    "¿Qué pequeña cosa que hago te hace feliz?",
+    "¿Cómo imaginás una tarde perfecta juntos?",
+    "¿Qué recuerdo nuestro te gustaría repetir?"
+];
+
+let indicePregunta28 = -1;
+
+function siguientePregunta28() {
+
+    let nuevoIndice;
+
+    do {
+        nuevoIndice = Math.floor(
+            Math.random() * preguntasDia28.length
+        );
+    } while (
+        nuevoIndice === indicePregunta28 &&
+        preguntasDia28.length > 1
+    );
+
+    indicePregunta28 = nuevoIndice;
+
+    document.getElementById("pregunta28").textContent =
+        preguntasDia28[indicePregunta28];
+
+}
+
+
+/* =====================================
+   DÍA 29: MENSAJES PARA VOS
+===================================== */
+
+function abrirMensaje29(numero) {
+
+    const mensajes = {
+
+        1: {
+            titulo: "Cuando tengas un mal día",
+            texto: "Quiero que recordés que no todos los días tienen que ser perfectos. Está bien descansar, equivocarse y volver a intentarlo. Espero que nunca olvidés lo mucho que valés y que siempre podés contar conmigo para escucharte."
+        },
+
+        2: {
+            titulo: "Cuando me extrañés",
+            texto: "Aunque no siempre podamos estar juntos, quiero que sepás que nuestros momentos significan muchísimo para mí. Siempre hay un recuerdo, una conversación o una pequeña cosa que me hace pensar en vos."
+        },
+
+        3: {
+            titulo: "Cuando estés feliz",
+            texto: "Nunca dejés de disfrutar esas pequeñas cosas que te hacen sonreír. Me encanta saber que estás feliz y espero que tengás muchísimos motivos para seguir estándolo."
+        },
+
+        4: {
+            titulo: "Cuando necesités ánimo",
+            texto: "Confío mucho en vos y en todo lo que podés conseguir. No tenés que resolver todo de una vez. Andá a tu ritmo, seguí intentando y nunca dejés de creer en tus capacidades."
+        },
+
+        5: {
+            titulo: "Cuando quieras recordar lo nuestro",
+            texto: "Pensá en todas las cosas que hemos vivido, nuestras conversaciones, las risas y esos pequeños momentos que terminaron siendo recuerdos especiales. Todavía nos quedan muchas cosas bonitas por vivir."
+        }
+
+    };
+
+    const mensaje = mensajes[numero];
+
+    document.getElementById("contenidoMensaje29").innerHTML = `
+        <h3>${mensaje.titulo}</h3>
+        <p>${mensaje.texto}</p>
+    `;
+
+}
+
+
+/* =====================================
+   FUNCIÓN PRINCIPAL DE LOS NUEVOS DÍAS
+===================================== */
+
+window.abrirPuerta = function(dia) {
+
+    // Los días anteriores siguen usando su código original.
+
+    if (dia < 26 || dia > 30) {
+        abrirPuertaOriginal(dia);
+        return;
+    }
+
+    document.getElementById("calendarioPantalla").style.display = "none";
+    document.getElementById("contenidoDia").style.display = "block";
+
+    const contenido = document.getElementById("contenido");
+
+    if (intervalo !== null) {
+        clearInterval(intervalo);
+        intervalo = null;
+    }
+
+
+    /* DÍA 26 */
+
+    if (dia === 26) {
+
+        let listaRetos = "";
+
+        retosDia26.forEach((reto, indice) => {
+
+            listaRetos += `
+                <div class="reto-item"
+                    onclick="completarReto26(${indice}, this)">
+
+                    <input type="checkbox"
+                        onclick="event.stopPropagation(); completarReto26(${indice}, this.parentElement)">
+
+                    <span>${reto}</span>
+
+                </div>
+            `;
+
+        });
+
+        contenido.innerHTML = `
+
+            <h1 class="titulo-dia">Pequeños retos para nosotros</h1>
+
+            <p class="texto-dia">
+                Hoy quiero proponerte algunas pequeñas cosas
+                que podemos hacer juntos.
+            </p>
+
+            <div class="nuevo-contenedor">
+
+                <div class="nuevo-tarjeta">
+
+                    <h3>Nuestra lista de retos</h3>
+
+                    <p>
+                        Podés ir marcando cada reto cuando lo
+                        hayamos cumplido.
+                    </p>
+
+                    <div id="listaRetos26">
+                        ${listaRetos}
+                    </div>
+
+                    <p id="progreso26">
+                        0 de 5 retos completados
+                    </p>
+
+                </div>
+
+                <div class="nuevo-resultado"
+                    id="resultado26"
+                    style="display:none;">
+
+                    <h3>¡Terminamos todos!</h3>
+
+                    <p>
+                        Lo importante no es completar una lista,
+                        sino seguir creando momentos bonitos juntos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* DÍA 27 */
+
+    else if (dia === 27) {
+
+        contenido.innerHTML = `
+
+            <h1 class="titulo-dia">Nuestra próxima cita</h1>
+
+            <p class="texto-dia">
+                Esta vez quiero que vos elijás qué
+                podríamos hacer en nuestra siguiente cita.
+            </p>
+
+            <div class="opciones-cita">
+
+                <div class="opcion-cita">
+
+                    <h3>Una tarde de juegos</h3>
+
+                    <p>
+                        Jugar juntos, competir un poquito
+                        y pasar una tarde divertida.
+                    </p>
+
+                    <button onclick="elegirCita27(
+                        'Tarde de juegos',
+                        'Una tarde para jugar y divertirnos juntos.'
+                    )">
+                        Elegir este plan
+                    </button>
+
+                </div>
+
+                <div class="opcion-cita">
+
+                    <h3>Una salida especial</h3>
+
+                    <p>
+                        Salir a pasear, comer algo rico
+                        y conocer algún lugar nuevo.
+                    </p>
+
+                    <button onclick="elegirCita27(
+                        'Una salida especial',
+                        'Un paseo para compartir tiempo y conocer un lugar nuevo.'
+                    )">
+                        Elegir este plan
+                    </button>
+
+                </div>
+
+                <div class="opcion-cita">
+
+                    <h3>Tarde de películas</h3>
+
+                    <p>
+                        Elegir una película, preparar algo
+                        para comer y disfrutar juntos.
+                    </p>
+
+                    <button onclick="elegirCita27(
+                        'Tarde de películas',
+                        'Una tarde tranquila para ver películas y disfrutar juntos.'
+                    )">
+                        Elegir este plan
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="nuevo-resultado"
+                id="resultado27"
+                style="display:none;">
+            </div>
+
+        `;
+
+    }
+
+
+    /* DÍA 28 */
+
+    else if (dia === 28) {
+
+        indicePregunta28 = -1;
+
+        contenido.innerHTML = `
+
+            <h1 class="titulo-dia">¿Cuánto nos conocemos?</h1>
+
+            <p class="texto-dia">
+                Hoy tenemos algunas preguntas.
+                No hay respuestas incorrectas.
+            </p>
+
+            <div class="nuevo-tarjeta">
+
+                <p class="pregunta-texto" id="pregunta28">
+                    Presioná el botón para comenzar.
+                </p>
+
+                <button onclick="siguientePregunta28()">
+                    Siguiente pregunta
+                </button>
+
+            </div>
+
+            <p class="texto-dia">
+                La idea es responderlas juntos y
+                descubrir cosas nuevas del otro.
+            </p>
+
+        `;
+
+    }
+
+
+    /* DÍA 29 */
+
+    else if (dia === 29) {
+
+        contenido.innerHTML = `
+
+            <h1 class="titulo-dia">Unos mensajes para vos</h1>
+
+            <p class="texto-dia">
+                Hay algunas palabras que quiero dejarte
+                para diferentes momentos.
+                Elegí uno de los mensajes.
+            </p>
+
+            <div class="nuevo-contenedor">
+
+                <div class="mensaje-sobre">
+
+                    <h3>Cuando tengas un mal día</h3>
+
+                    <button onclick="abrirMensaje29(1)">
+                        Abrir mensaje
+                    </button>
+
+                </div>
+
+                <div class="mensaje-sobre">
+
+                    <h3>Cuando me extrañés</h3>
+
+                    <button onclick="abrirMensaje29(2)">
+                        Abrir mensaje
+                    </button>
+
+                </div>
+
+                <div class="mensaje-sobre">
+
+                    <h3>Cuando estés feliz</h3>
+
+                    <button onclick="abrirMensaje29(3)">
+                        Abrir mensaje
+                    </button>
+
+                </div>
+
+                <div class="mensaje-sobre">
+
+                    <h3>Cuando necesités ánimo</h3>
+
+                    <button onclick="abrirMensaje29(4)">
+                        Abrir mensaje
+                    </button>
+
+                </div>
+
+                <div class="mensaje-sobre">
+
+                    <h3>Cuando quieras recordar lo nuestro</h3>
+
+                    <button onclick="abrirMensaje29(5)">
+                        Abrir mensaje
+                    </button>
+
+                </div>
+
+                <div class="nuevo-resultado"
+                    id="contenidoMensaje29">
+
+                    <p>
+                        Aquí aparecerá el mensaje que elijás.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* DÍA 30 */
+
+    else if (dia === 30) {
+
+        contenido.innerHTML = `
+
+            <div class="final-calendario">
+
+                <h1 class="titulo-dia">
+                    Para terminar este pequeño calendario
+                </h1>
+
+                <h2>
+                    Mi niña
+                </h2>
+
+                <p class="texto-dia">
+
+                    Y bueno, llegamos al último día de este
+                    pequeño calendario que preparé para vos.
+
+                </p>
+
+                <p class="texto-dia">
+
+                    Quería hacer algo diferente, algo que
+                    pudieras abrir cada día y que te sacara
+                    aunque fuera una pequeña sonrisa.
+
+                </p>
+
+                <p class="texto-dia">
+
+                    Tal vez no todo fue perfecto, pero cada
+                    sorpresa la preparé pensando en vos.
+                    Quería recordar algunas cosas que vivimos,
+                    hacerte pasar un buen rato y dejarte
+                    pequeños detalles que pudieras conservar.
+
+                </p>
+
+                <p class="texto-dia">
+
+                    Gracias por cada momento, cada conversación,
+                    cada risa y cada recuerdo que hemos creado.
+                    Espero que podamos seguir sumando muchos más.
+
+                </p>
+
+                <h2>
+                    Te quiero muchísimo.
+                </h2>
+
+                <p class="texto-dia">
+                    Con cariño, Víctor.
+                </p>
+
+                <div class="nuevo-tarjeta">
+
+                    <h3>Fin del calendario</h3>
+
+                    <p>
+                        Gracias por abrir cada una de las sorpresas.
+                    </p>
+
+                    <p>
+                        Espero que te haya gustado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+};
+
+
+    </script>
+
+</body>
+</html>
